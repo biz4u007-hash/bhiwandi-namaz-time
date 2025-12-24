@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bhiwandi Namaz Time</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #ffffff;
+      margin: 0;
+      padding: 10px;
+    }
+    h2 {
+      margin-top: 10px;
+    }
+    .box {
+      border-bottom: 1px solid #ddd;
+      padding: 12px;
+      font-size: 18px;
+    }
+    .name {
+      float: left;
+    }
+    .time {
+      float: right;
+      font-weight: bold;
+    }
+    .clear {
+      clear: both;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Bhiwandi Namaz Time</h2>
+<p id="date"></p>
+
+<div class="box"><span class="name">Fajr</span><span class="time" id="fajr"></span><div class="clear"></div></div>
+<div class="box"><span class="name">Zuhr</span><span class="time" id="dhuhr"></span><div class="clear"></div></div>
+<div class="box"><span class="name">Asr</span><span class="time" id="asr"></span><div class="clear"></div></div>
+<div class="box"><span class="name">Maghrib</span><span class="time" id="maghrib"></span><div class="clear"></div></div>
+<div class="box"><span class="name">Isha</span><span class="time" id="isha"></span><div class="clear"></div></div>
+
+<script>
+fetch("https://api.aladhan.com/v1/timingsByCity?city=Bhiwandi&country=India&method=2")
+.then(response => response.json())
+.then(data => {
+  let t = data.data.timings;
+  document.getElementById("fajr").innerHTML = t.Fajr;
+  document.getElementById("dhuhr").innerHTML = t.Dhuhr;
+  document.getElementById("asr").innerHTML = t.Asr;
+  document.getElementById("maghrib").innerHTML = t.Maghrib;
+  document.getElementById("isha").innerHTML = t.Isha;
+  document.getElementById("date").innerHTML = data.data.date.readable;
+});
+</script>
+
+</body>
+</html>
